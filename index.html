@@ -712,17 +712,46 @@ const boop=()=>tone(220,.3,'sawtooth',.07,0,140);
 const tick=()=>tone(880,.09,'square',.05);
 const pick=()=>tone(600,.07,'triangle',.12);
 const whoosh=()=>{tone(90,2.2,'sawtooth',.12,0,900);tone(140,2,'triangle',.12,.1,1200)};
+// Shared by the build and the app: how a sentence is split into recorded pieces.
+const VO_EMOJI=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu;
+function voClean(t){return String(t).replace(VO_EMOJI,' ').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim()}
+function voChunks(t){return voClean(t).split(/(?<=[.!?,;:])\s+/).map(x=>x.trim()).filter(x=>/[a-z0-9]/i.test(x))}
+function voKey(c){return c.toLowerCase().replace(/#/g,' sharp').replace(/[^a-z0-9' ]+/g,' ').replace(/'(?![a-z])|(?<![a-z])'/g,' ').replace(/\s+/g,' ').trim()}
+const VO_ONES=['zero','one','two','three','four','five','six','seven','eight','nine'];
+// a whole number as recorded pieces: 0-100 as is, then thousands and hundreds pieces
+function voNum(n){n=+n;if(!(n>=0&&n<=9999&&n===Math.floor(n)))return null;if(n<=100)return ['#'+n];const out=[];
+ const th=Math.floor(n/1000),hu=Math.floor(n%1000/100),r=n%100;if(th)out.push('#'+th+'000');if(hu)out.push('#'+hu+'00');if(r)out.push('#'+r);return out}
+// cover one chunk with known pieces (fewest pieces wins); numbers become number pieces
+function voPlan(key,has){if(has(key))return [key];const w=key.split(' '),N=w.length,best=new Array(N+1).fill(null);best[0]=[];
+ for(let i=0;i<N;i++){if(!best[i])continue;
+  if(/^\d+$/.test(w[i])){const p=voNum(w[i]);if(p&&p.every(has)){const c=best[i].concat(p);if(!best[i+1]||best[i+1].length>c.length)best[i+1]=c}}
+  for(let j=N;j>i;j--){const k=w.slice(i,j).join(' ');if(has(k)){const c=best[i].concat([k]);if(!best[j]||best[j].length>c.length)best[j]=c}}}
+ return best[N]}
+/* recorded voice: a natural voice recorded ahead of time (voice/ folder), played piece by piece */
+const VOX={map:null,buf:[],busy:null,src:[],pend:[]};
+function voLoad(){if(VOX.busy)return VOX.busy;VOX.busy=(async()=>{const j=await (await fetch('voice/index.json')).json();getAC();
+ const bufs=await Promise.all(j.f.map(async f=>ac.decodeAudioData(await (await fetch('voice/'+f)).arrayBuffer())));VOX.buf=bufs;VOX.map=j.c})().catch(e=>{VOX.fail=true});return VOX.busy}
+function voStop(){VOX.src.forEach(x=>{try{x.stop()}catch(e){}});VOX.src=[];const p=VOX.pend;VOX.pend=[];p.forEach(f=>f())}
+function voSay(t){if(!VOX.map){voLoad();return null}
+ try{const nm=(S.pt&&S.pt.name||'').trim();if(nm&&!VOX.map[voKey(nm)])t=String(t).split(nm).join('buddy')}catch(e){}
+ const has=k=>!!VOX.map[k],plan=[];
+ for(const c of voChunks(t)){const k=voKey(c);if(!k)continue;const pl=voPlan(k,has);if(!pl)return null;if(pl.length>9||pl.filter(x=>x[0]!=='#').length>4)return null;plan.push(pl)}
+ if(!plan.length)return null;
+ voStop();try{getAC()}catch(e){return null}const r=S.talk==='normal'?1.08:.96;let at=ac.currentTime+.04;
+ plan.forEach(pl=>{pl.forEach((k,i)=>{const [fi,st,du]=VOX.map[k],x=ac.createBufferSource();x.buffer=VOX.buf[fi];x.playbackRate.value=r;x.connect(ac.destination);x.start(at,st,du);VOX.src.push(x);
+  at+=du/r+(k[0]==='#'&&pl[i+1]&&pl[i+1][0]==='#'?0:.05)});at+=.2});
+ return new Promise(res=>{VOX.pend.push(res);setTimeout(()=>{const i=VOX.pend.indexOf(res);if(i>=0){VOX.pend.splice(i,1);res()}},(at-ac.currentTime)*1000)})}
 /* voices: the device voice for quick numbers, and a natural Claude voice (when this page is opened in Claude) for the potty talk */
-let bestV=null;function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;
+setTimeout(()=>{try{voLoad()}catch(e){}},300);let bestV=null;function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;
  const sc=v=>{const n=v.name;let k=0;if(/natural|neural|premium|enhanced|online/i.test(n))k+=10;if(/samantha|ava|allison|susan|zoe|joelle|nicky|google us english|aria|jenny|libby|sonia|karen|moira|tessa/i.test(n))k+=5;if(/en[-_]us/i.test(v.lang))k+=2;if(/compact|espeak|robot|novelty|zarvox|trinoids|albert|bad news|bells|boing|bubbles|cellos|whisper|jester|organ|superstar|wobble|bahh|fred|junior|ralph|kathy|grandpa|grandma|rocko|shelley|eddy|flo|reed|sandy/i.test(n))k-=20;return k};
  bestV=vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}catch(e){}}
 try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
 let TTS=null;try{if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{TTS=t||null}).catch(()=>{})}catch(e){}
 const VOICES=[['buttery','Warm'],['airy','Soft'],['rounded','Friendly'],['glassy','Bright']];
-function hush(){try{speechSynthesis.cancel()}catch(e){}try{TTS&&TTS.stop()}catch(e){}}
-function say(t,o){return new Promise(res=>{if(!S.sound)return res();let done=false;const fin=()=>{if(!done){done=true;res()}};
+function hush(){voStop();try{speechSynthesis.cancel()}catch(e){}try{TTS&&TTS.stop()}catch(e){}}
+function say(t,o){if(S.sound){const v=voSay(t);if(v){try{speechSynthesis.cancel()}catch(e){}try{TTS&&TTS.stop()}catch(e){}return v}}return new Promise(res=>{if(!S.sound)return res();voStop();let done=false;const fin=()=>{if(!done){done=true;res()}};
  try{try{TTS&&TTS.stop()}catch(e){}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));if(bestV)u.voice=bestV;u.rate=S.talk==='normal'?.92:.7;u.pitch=o&&o.calm?1.05:1.12;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.max(5000,String(t).length*120))}catch(e){fin()}})}
-function sayH(t){if(!S.sound)return Promise.resolve();if(!TTS)return say(t,{calm:1});try{speechSynthesis.cancel()}catch(e){}
+function sayH(t){if(!S.sound)return Promise.resolve();const v=voSay(t);if(v){try{speechSynthesis.cancel()}catch(e){}return v}if(!TTS)return say(t,{calm:1});voStop();try{speechSynthesis.cancel()}catch(e){}
  return TTS.speak(String(t),{voice:S.voice||'buttery',rate:S.talk==='normal'?1:.85,language:'en'}).catch(err=>{const c=err&&err.code;if(c==='viewer_stopped'||c==='interrupted'||c==='replaced')return;return say(t,{calm:1})})}
 function drawSnd(){$('#sndIco').innerHTML=`<path d="M3 9h4l5-4v14l-5-4H3z" fill="#2f80ed"/>`+(S.sound?`<path d="M16 8q3 4 0 8M19 5q6 7 0 14" stroke="#2f80ed" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M16 9l6 6M22 9l-6 6" stroke="#ff5a4e" stroke-width="2.5" stroke-linecap="round"/>`)}
 
