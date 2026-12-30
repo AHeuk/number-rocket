@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Number Rocket</title>
-<meta name="claude:search" content="A playful math and spelling game for preschoolers built around rockets and countdowns. Kids watch a rocket count down from any number up to 1000 or more and blast off, drag numbers into the right order to fix a countdown, including big ones like 347, 346, 345, count apples, add stars and take away balloons by dragging big number tiles into the answer box. They can learn the potty steps with a cartoon boy in red plaid pyjamas, read a gentle poo story, press a big I have to go potty button that calls a grown-up, keep a potty sticker chart that earns rewards, and set potty reminder timers. They can type on a big colourful keyboard or a real one, hear each letter, see a picture pop up when they type a real word like cat or mom, type picture words, and type A to Z and 1 to 20 with the next key glowing. They can draw and paint with crayons, rainbow and glitter brushes and a paint bucket, print number and picture stamps, stick on movable stickers, trace big numbers and letters, and save their drawings. They can colour 30 smooth cartoon pictures by number, like a rocket, a cat, a dinosaur and a rainbow, plus 36 pixel pictures. They can press numbers on a big calculator, type numbers and sums on a keypad, and set countdown timers in seconds or minutes with timer missions. They can keep a robot's battery charged as it counts down, filling it back up by holding a plug or working out how many more make 10. They can play a colourful piano with real piano sounds, learn songs like Twinkle Twinkle by tapping the glowing key, and play a speeding-up Rush mode with falling notes. They can steer a marble down a marble run with loops, jumps and a spiral funnel by solving simple addition and take away sums like 3 + 2, or picking the next letter of a word, finish simple picture sentences like the girl sleeps in the bed, and spell over 300 picture words like cat, apple and giraffe by dragging letter tiles. Bright blue sky, chunky rounded numbers and friendly sounds, like a toddler learning app.">
+<meta name="claude:search" content="A playful math and spelling game for preschoolers built around rockets and countdowns. Kids watch a rocket count down from any number up to 1000 or more and blast off, drag numbers into the right order to fix a countdown, including big ones like 347, 346, 345, count apples, add stars and take away balloons by dragging big number tiles into the answer box. They can learn the potty steps with a cartoon boy in red plaid pyjamas, read a gentle poo story, press a big I have to go potty button that calls a grown-up, keep a potty sticker chart that earns rewards, and set potty reminder timers. They can play a gentle falling-blocks stacking game with easy little blocks or bigger ones, filling rows to clear them and counting the lines. They can type on a big colourful keyboard or a real one, hear each letter, see a picture pop up when they type a real word like cat or mom, type picture words, and type A to Z and 1 to 20 with the next key glowing. They can draw and paint with crayons, rainbow and glitter brushes and a paint bucket, print number and picture stamps, stick on movable stickers, trace big numbers and letters, and save their drawings. They can colour 30 smooth cartoon pictures by number, like a rocket, a cat, a dinosaur and a rainbow, plus 36 pixel pictures. They can press numbers on a big calculator, type numbers and sums on a keypad, and set countdown timers in seconds or minutes with timer missions. They can keep a robot's battery charged as it counts down, filling it back up by holding a plug or working out how many more make 10. They can play a colourful piano with real piano sounds, learn songs like Twinkle Twinkle by tapping the glowing key, and play a speeding-up Rush mode with falling notes. They can steer a marble down a marble run with loops, jumps and a spiral funnel by solving simple addition and take away sums like 3 + 2, or picking the next letter of a word, finish simple picture sentences like the girl sleeps in the bed, and spell over 300 picture words like cat, apple and giraffe by dragging letter tiles. Bright blue sky, chunky rounded numbers and friendly sounds, like a toddler learning app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -214,6 +214,25 @@ main{--t:clamp(58px,15vw,84px)}
 .cbwrap{background:#fff;border-radius:20px;padding:clamp(6px,2vw,12px);box-shadow:0 6px 0 rgba(0,0,0,.2);max-width:min(100%,560px,calc(100dvh - 300px));margin:0 auto}
 .cbh2{margin-top:22px}
 
+
+/* block drop */
+.bdtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px}
+.bdtop .pick{font-size:clamp(14px,3.6vw,18px);padding:4px 10px;height:46px;min-width:0;border-radius:16px}
+.bdwrap{display:flex;gap:12px;justify-content:center;align-items:flex-start}
+.bdboard{position:relative;height:min(68vh,calc((100vw - 130px)*1.6));aspect-ratio:10/16;max-width:100%;border-radius:16px;overflow:hidden;background:#14213d;box-shadow:0 6px 0 rgba(0,0,0,.25);touch-action:none}
+.bdboard canvas{width:100%;height:100%;display:block}
+.bdside{display:flex;flex-direction:column;gap:10px;width:96px}
+.bdcard{background:#fff;border-radius:14px;padding:8px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.18);font:800 14px/1.1 "Baloo 2",sans-serif;color:#14213d}
+.bdcard b{display:block;font:800 42px/1 "Baloo 2",sans-serif;color:#3a86ff;margin-top:4px}
+.bdcard canvas{width:72px;height:72px;display:block;margin:4px auto 0}
+.bdmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(20,33,61,.72);color:#fff;font:800 clamp(24px,6vw,36px)/1.15 "Baloo 2",sans-serif;padding:16px}
+.bdmsg button{margin-top:14px;background:#ffd23f;color:#14213d;border-radius:16px;padding:10px 22px;font:800 22px "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.bdpad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:520px;margin:12px auto 0;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bdpad button{height:clamp(56px,15vw,76px);border-radius:18px;background:#fff;font:800 clamp(24px,7vw,34px)/1 "Baloo 2",sans-serif;color:#14213d;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .06s}
+.bdpad button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.bdpad .rot{background:#ffd23f}.bdpad .drop{background:#ff8fc7}
+.bdhint{text-align:center;color:#fff;font-weight:700;margin:8px 0 0;opacity:.9;font-size:15px}
+@keyframes bdflash{50%{filter:brightness(1.6)}}
 /* keyboard */
 .kbmodes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px}
 .kbpaper{position:relative;background:#fff;border-radius:20px;min-height:110px;padding:14px 16px;box-shadow:0 6px 0 rgba(0,0,0,.18);display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 2px;font:800 clamp(40px,10vw,76px)/1.15 "Baloo 2",sans-serif;word-break:break-all;max-height:30vh;overflow-y:auto}
@@ -560,6 +579,19 @@ main{--t:clamp(58px,15vw,84px)}
     </div>
   </section>
 
+  <section class="screen" id="s-bd" hidden>
+    <div class="bdtop" id="bdOpts"></div>
+    <div class="bdwrap">
+      <div class="bdboard" id="bdBoard"><canvas id="bdCv"></canvas><div class="bdmsg" id="bdMsg" hidden></div></div>
+      <div class="bdside">
+        <div class="bdcard">Lines<b id="bdLines">0</b></div>
+        <div class="bdcard">Next<canvas id="bdNext" width="144" height="144"></canvas></div>
+        <div class="bdcard">Best<b id="bdBest" style="font-size:28px;color:#ff9f1c">0</b></div>
+      </div>
+    </div>
+    <div class="bdpad" id="bdPad"><button data-a="L" aria-label="Move left">◀</button><button data-a="rot" class="rot" aria-label="Turn">⟳</button><button data-a="down" aria-label="Move down">▼</button><button data-a="drop" class="drop" aria-label="Drop">⤓</button><button data-a="R" aria-label="Move right">▶</button></div>
+    <p class="bdhint">Fill a whole row to make it disappear! Tap the board to turn, drag to move.</p>
+  </section>
   <section class="screen" id="s-kb" hidden>
     <div class="kbmodes" id="kbModes"></div>
     <div class="kbpic" id="kbPic"></div>
@@ -679,6 +711,7 @@ const MODES=[
  {id:'runS',name:'Spelling marble run',sub:'Pick the next letter',pic:`<svg viewBox="0 0 64 44" style="height:50px;width:auto"><path d="M6 12 L58 26" stroke="#14213d" stroke-width="10" stroke-linecap="round"/><path d="M6 12 L58 26" stroke="#ff9f1c" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="8" r="7.5" fill="#3a86ff" stroke="#14213d" stroke-width="2"/><circle cx="21.5" cy="5.5" r="2.2" fill="#fff" opacity=".8"/></svg><span style="color:#8338ec;font-size:30px">C·A·?</span>`},
  {id:'sent',name:'Finish it',sub:'Pick the word that fits',pic:`<span style="color:#ff9f1c;font-size:30px">The cat says ___</span>`},
  {id:'potty',name:'Potty time',sub:'Potty steps, sticker chart and rewards',pic:`<span style="font-size:44px">🚽</span>`},
+ {id:'bd',name:'Block drop',sub:'Stack blocks, fill the rows',pic:`<svg viewBox="0 0 48 48" style="height:48px;width:auto">${[[0,3,'#ff4d4d'],[1,3,'#ff4d4d'],[2,3,'#3a86ff'],[3,3,'#3a86ff'],[0,2,'#ff4d4d'],[3,2,'#3a86ff'],[1,1,'#ffd23f'],[2,1,'#ffd23f'],[1,0,'#ffd23f'],[2,2,'#5cc96b']].map(([x,y,c])=>`<rect x="${x*12+1}" y="${y*12+1}" width="10" height="10" rx="2.5" fill="${c}" stroke="#14213d" stroke-width="1.5"/>`).join('')}</svg>`},
  {id:'kb',name:'Keyboard',sub:'Type letters and words',pic:`<svg viewBox="0 0 64 40" style="height:44px;width:auto"><rect x="2" y="2" width="60" height="36" rx="6" fill="#14213d"/>${[0,1,2,3,4,5].map(i=>`<rect x="${6+i*9.4}" y="7" width="7.5" height="7.5" rx="2" fill="${['#ff4d4d','#ffd23f','#5cc96b','#3a86ff','#8338ec','#ff9f1c'][i]}"/>`).join('')}${[0,1,2,3,4].map(i=>`<rect x="${10+i*9.4}" y="17" width="7.5" height="7.5" rx="2" fill="#fff"/>`).join('')}<rect x="16" y="28" width="32" height="6" rx="2" fill="#fff"/></svg>`},
  {id:'draw',name:'Draw & stickers',sub:'Paint, stamps and stickers',pic:`<span style="font-size:44px">🎨</span>`},
  {id:'cbn',name:'Colour by number',sub:'36 pictures to colour',pic:`<svg viewBox="0 0 40 40" style="height:46px;width:auto">${['RRB.','RYYB','.YYG','GGGG'].map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${x*10}" y="${y*10}" width="9.5" height="9.5" rx="2" fill="${({R:'#ff4d4d',B:'#3a86ff',Y:'#ffd23f',G:'#5cc96b'})[c]}"/>`).join('')).join('')}</svg>`},
@@ -763,11 +796,11 @@ function win(){S.streak++;if(S.streak>=4&&S.level<20){S.level++;S.streak=0;$('#l
 
 /* navigation */
 let mode='home';
-function go(m){clearAll();mrStop();pnStop();mode=m;$('#home').hidden=m==='home';
+function go(m){clearAll();mrStop();pnStop();bdStop();mode=m;$('#home').hidden=m==='home';
  const scr=m==='count'||m==='add'||m==='take'?'quiz':m.startsWith('run')?'run':m;
  $$('.screen').forEach(s=>s.hidden=s.id!=='s-'+scr);
  resetRockets();window.scrollTo(0,0);
- if(m==='kb')kbStart();else if(m==='draw')drawStart();else if(m==='potty')ptStart();else if(m==='cbn')cbStart();else if(m==='calc')caStart();else if(m==='bat')btStart();else if(m==='piano')pnStart();else if(scr==='run')mrStart();else if(m==='sent')newSent();else if(m==='spell')newSpell();else if(m==='cd')cdReady();else if(m==='ord')newOrder();else if(scr==='quiz')newQuiz();}
+ if(m==='bd')bdStart();else if(m==='kb')kbStart();else if(m==='draw')drawStart();else if(m==='potty')ptStart();else if(m==='cbn')cbStart();else if(m==='calc')caStart();else if(m==='bat')btStart();else if(m==='piano')pnStart();else if(scr==='run')mrStart();else if(m==='sent')newSent();else if(m==='spell')newSpell();else if(m==='cd')cdReady();else if(m==='ord')newOrder();else if(scr==='quiz')newQuiz();}
 function resetRockets(){$$('[data-rocket]').forEach(r=>{r.classList.remove('go','fly');r.style.transform=''})}
 function launch(r,done){r.classList.add('go');whoosh();later(()=>r.classList.add('fly'),700);later(()=>{confetti();},900);later(()=>{r.classList.remove('go','fly');r.style.transition='none';r.style.transform='translateY(40px)';r.style.opacity='0';requestAnimationFrame(()=>{r.style.transition='transform .6s, opacity .6s';r.style.transform='';r.style.opacity=''});done&&done()},3300)}
 
@@ -1027,6 +1060,67 @@ $('#cbPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  pick();CB.sel=b.dataset.c;cbPal();cbHL();const k=CB.pc.used.indexOf(CB.sel);say(S.cbSum?`${CB.sums[k].replace('+',' plus ')}. That's ${k+1}, ${CBN[CB.sel]}`:`${k+1}, ${CBN[CB.sel]}`)});
 $('#cbOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S[k]=+b.dataset.v;save();pick();cbOpts();if(k==='cbSum'&&CB&&!CB.done)cbPal()});
 $('#cbBack').addEventListener('click',()=>{pick();cbGallery()});
+
+/* block drop: a gentle falling-blocks stacking game */
+const BW=10,BH=16;
+const BDCOL=['#ff4d4d','#ff9f1c','#ffd23f','#5cc96b','#3a86ff','#8338ec','#ff8fc7','#2ec4b6'];
+const BDEASY=[[[0,0]],[[0,0],[1,0]],[[0,0],[1,0],[2,0]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[3,0]]];
+const BDBIG=[[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
+const BD={g:null,p:null,nx:null,lines:0,run:false,raf:0,last:0,acc:0,over:false,clr:null};
+function bdBag(){const set=S.bdSet==='big'?BDBIG:BDEASY,i=rnd(0,set.length-1);return {cells:set[i].map(c=>c.slice()),col:BDCOL[(i+(S.bdSet==='big'?3:0))%BDCOL.length]}}
+function bdStart(){S.bdSet=S.bdSet||'easy';S.bdSpd=S.bdSpd||'slow';S.bdBest=S.bdBest||0;bdOpts();bdNew();say("Let's stack the blocks! Fill a whole row to make it disappear.")}
+function bdOpts(){const b=(k,v,l)=>`<button class="pick" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`;
+ $('#bdOpts').innerHTML=b('bdSet','easy','🧸 Easy blocks')+b('bdSet','big','🧱 Big blocks')+'<span style="width:6px"></span>'+b('bdSpd','slow','🐢 Slow')+b('bdSpd','med','🐇 Medium')+b('bdSpd','fast','🚀 Fast')}
+function bdStop(){BD.run=false;cancelAnimationFrame(BD.raf)}
+function bdNew(){bdStop();BD.g=Array.from({length:BH},()=>Array(BW).fill(null));BD.lines=0;BD.over=false;BD.clr=null;BD.nx=bdBag();$('#bdMsg').hidden=true;$('#bdLines').textContent='0';$('#bdBest').textContent=S.bdBest;
+ const cv=$('#bdCv'),r=$('#bdBoard').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(200,Math.round(r.width*d));cv.height=Math.round(cv.width*BH/BW);
+ bdSpawn();BD.run=true;BD.last=performance.now();BD.acc=0;BD.raf=requestAnimationFrame(bdTick)}
+function bdSpawn(){const p=BD.nx;BD.nx=bdBag();const w=Math.max(...p.cells.map(c=>c[0]))+1;p.x=Math.floor((BW-w)/2);p.y=0;BD.p=p;bdDrawNext();
+ if(!bdFits(p.cells,p.x,p.y)){BD.over=true;BD.run=false;bdDraw();const M=$('#bdMsg');M.innerHTML=`<div>The board is full!<br>You made ${BD.lines} line${BD.lines===1?'':'s'}!<br><button id="bdAgain">▶ Play again</button></div>`;M.hidden=false;
+  if(BD.lines>0)addStar(1);say(`The board is full! You made ${BD.lines} ${BD.lines===1?'line':'lines'}! Let's play again!`)}}
+function bdFits(cells,x,y){return cells.every(([cx,cy])=>{const X=x+cx,Y=y+cy;return X>=0&&X<BW&&Y<BH&&(Y<0||!BD.g[Y][X])})}
+function bdMove(dx,dy){const p=BD.p;if(!p||!BD.run||BD.clr)return false;if(bdFits(p.cells,p.x+dx,p.y+dy)){p.x+=dx;p.y+=dy;bdDraw();return true}return false}
+function bdRot(){const p=BD.p;if(!p||!BD.run||BD.clr)return;const mx=Math.max(...p.cells.map(c=>c[1]));let n=p.cells.map(([x,y])=>[mx-y,x]);
+ const minx=Math.min(...n.map(c=>c[0])),miny=Math.min(...n.map(c=>c[1]));n=n.map(([x,y])=>[x-minx,y-miny]);
+ for(const k of [0,-1,1,-2,2])if(bdFits(n,p.x+k,p.y)){p.cells=n;p.x+=k;tone(660,.05,'triangle',.08);bdDraw();return}boop()}
+function bdLand(){const p=BD.p;p.cells.forEach(([cx,cy])=>{const Y=p.y+cy;if(Y>=0)BD.g[Y][p.x+cx]=p.col});tone(220,.08,'square',.06);
+ const full=[];for(let y=0;y<BH;y++)if(BD.g[y].every(Boolean))full.push(y);
+ if(full.length){BD.clr={rows:full,t:performance.now()};BD.p=null;[0,.08,.16,.24].slice(0,full.length+1).forEach((w,i)=>tone([523,659,784,1047,1319][i],.16,'triangle',.16,w));
+  setTimeout(()=>{if(!BD.clr)return;BD.g=BD.g.filter((r,y)=>!full.includes(y));while(BD.g.length<BH)BD.g.unshift(Array(BW).fill(null));const before=BD.lines;BD.lines+=full.length;BD.clr=null;
+   $('#bdLines').textContent=BD.lines;if(BD.lines>S.bdBest){S.bdBest=BD.lines;$('#bdBest').textContent=S.bdBest;save()}
+   if(full.length>=2)confetti();if(Math.floor(BD.lines/5)>Math.floor(before/5)){addStar(1);toast(`⭐ ${BD.lines} lines!`,1200)}
+   say(full.length===1?`${BD.lines}!`:full.length===2?`Two lines! ${BD.lines}!`:full.length===3?`Three lines! Wow! ${BD.lines}!`:`Four lines! Amazing! ${BD.lines}!`);
+   if(BD.run)bdSpawn();bdDraw()},420)}
+ else bdSpawn()}
+function bdDrop(){if(!BD.p||!BD.run||BD.clr)return;while(bdFits(BD.p.cells,BD.p.x,BD.p.y+1))BD.p.y++;tone(300,.12,'sine',.1,0,120);bdLand();bdDraw()}
+function bdTick(t){if(!BD.run)return;const dt=Math.min(100,t-BD.last);BD.last=t;BD.acc+=dt;const step={slow:1100,med:700,fast:380}[S.bdSpd]||1100;
+ if(!BD.clr&&BD.acc>=step){BD.acc=0;if(!bdMove(0,1))bdLand()}
+ bdDraw();BD.raf=requestAnimationFrame(bdTick)}
+function bdCell(x2,cx,cy,sz,col,ghost){const r=sz*.18,pad=sz*.06;x2.beginPath();x2.roundRect(cx+pad,cy+pad,sz-pad*2,sz-pad*2,r);
+ if(ghost){x2.strokeStyle='rgba(255,255,255,.45)';x2.lineWidth=Math.max(2,sz*.06);x2.setLineDash([sz*.15,sz*.1]);x2.stroke();x2.setLineDash([]);return}
+ x2.fillStyle=col;x2.fill();x2.fillStyle='rgba(255,255,255,.35)';x2.beginPath();x2.roundRect(cx+pad*2.2,cy+pad*2.2,sz*.42,sz*.2,sz*.08);x2.fill();
+ x2.strokeStyle='rgba(20,33,61,.55)';x2.lineWidth=Math.max(1.5,sz*.05);x2.beginPath();x2.roundRect(cx+pad,cy+pad,sz-pad*2,sz-pad*2,r);x2.stroke()}
+function bdDraw(){const cv=$('#bdCv'),x2=cv.getContext('2d'),sz=cv.width/BW;x2.clearRect(0,0,cv.width,cv.height);
+ x2.fillStyle='rgba(255,255,255,.05)';for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if((x+y)%2)x2.fillRect(x*sz,y*sz,sz,sz);
+ const fl=BD.clr&&(Math.floor((performance.now()-BD.clr.t)/90)%2===0);
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const c=BD.g[y][x];if(c)bdCell(x2,x*sz,y*sz,sz,BD.clr&&BD.clr.rows.includes(y)?(fl?'#ffffff':'#ffe9a8'):c)}
+ const p=BD.p;if(p&&!BD.over){let gy=p.y;while(bdFits(p.cells,p.x,gy+1))gy++;if(gy!==p.y)p.cells.forEach(([cx,cy])=>bdCell(x2,(p.x+cx)*sz,(gy+cy)*sz,sz,null,true));p.cells.forEach(([cx,cy])=>{if(p.y+cy>=0)bdCell(x2,(p.x+cx)*sz,(p.y+cy)*sz,sz,p.col)})}}
+function bdDrawNext(){const cv=$('#bdNext'),x2=cv.getContext('2d');x2.clearRect(0,0,cv.width,cv.height);const n=BD.nx;if(!n)return;
+ const w=Math.max(...n.cells.map(c=>c[0]))+1,h=Math.max(...n.cells.map(c=>c[1]))+1,sz=Math.min(34,cv.width/(Math.max(w,h)+.6));const ox=(cv.width-w*sz)/2,oy=(cv.height-h*sz)/2;n.cells.forEach(([cx,cy])=>bdCell(x2,ox+cx*sz,oy+cy*sz,sz,n.col))}
+function bdAct(a){if(a==='L')bdMove(-1,0)&&tone(440,.03,'triangle',.06);else if(a==='R')bdMove(1,0)&&tone(440,.03,'triangle',.06);else if(a==='rot')bdRot();else if(a==='down'){if(!bdMove(0,1)&&BD.p&&BD.run&&!BD.clr)bdLand();BD.acc=0}else if(a==='drop')bdDrop()}
+let bdHold=null;
+$('#bdPad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const a=b.dataset.a;bdAct(a);clearInterval(bdHold);clearTimeout(bdHold);
+ if(a==='L'||a==='R'||a==='down'){bdHold=setTimeout(()=>{bdHold=setInterval(()=>bdAct(a),a==='down'?60:110)},260)}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$('#bdPad').addEventListener(t,()=>{clearInterval(bdHold);clearTimeout(bdHold)}));
+let bdT=null;
+$('#bdBoard').addEventListener('pointerdown',e=>{if(e.target.closest('#bdMsg'))return;e.preventDefault();const r=$('#bdBoard').getBoundingClientRect();bdT={x:e.clientX,y:e.clientY,moved:false,cw:r.width/BW,t:performance.now()}});
+$('#bdBoard').addEventListener('pointermove',e=>{if(!bdT)return;const dx=e.clientX-bdT.x,dy=e.clientY-bdT.y;
+ if(Math.abs(dx)>=bdT.cw*.8){bdAct(dx>0?'R':'L');bdT.x=e.clientX;bdT.moved=true}else if(dy>=bdT.cw*1.2){bdAct('down');bdT.y=e.clientY;bdT.moved=true}});
+$('#bdBoard').addEventListener('pointerup',e=>{if(!bdT)return;const dy=e.clientY-bdT.y,fast=performance.now()-bdT.t<250;if(!bdT.moved)bdAct('rot');else if(fast&&dy>bdT.cw*2)bdAct('drop');bdT=null});
+$('#bdMsg').addEventListener('click',e=>{if(e.target.closest('#bdAgain')){pick();bdNew()}});
+$('#bdOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick();S[b.dataset.k]=b.dataset.v;save();bdOpts();if(b.dataset.k==='bdSet'){bdNew();say(S.bdSet==='big'?'Big blocks':'Easy blocks')}else say({slow:'Slow',med:'Medium',fast:'Fast'}[S.bdSpd])});
+addEventListener('keydown',e=>{if(mode!=='bd')return;const m={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'rot',ArrowDown:'down',' ':'drop'}[e.key];if(!m)return;e.preventDefault();bdAct(m)});
+addEventListener('resize',()=>{if(mode==='bd'&&BD.g){const cv=$('#bdCv'),r=$('#bdBoard').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(200,Math.round(r.width*d));cv.height=Math.round(cv.width*BH/BW);bdDraw()}});
 
 /* keyboard: type anything, type the word, ABC and 123 */
 const KB={text:'',seen:'',g:null};
