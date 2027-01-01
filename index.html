@@ -560,7 +560,7 @@ main{--t:clamp(58px,15vw,84px)}
       <h2 class="pth">My sticker chart</h2>
       <div class="ptdays" id="ptDays"></div>
       <details class="ptgrown"><summary>Grown-up settings</summary>
-        <label>Child's name <input id="ptName" maxlength="20" autocomplete="off" placeholder="Type his name"></label>
+        <label>Child's name <input id="ptName" maxlength="20" autocomplete="off"></label>
         <label>Reward <input id="ptReward" maxlength="40" placeholder="a chocolate" autocomplete="off"></label>
         <label>A poo in the potty counts as <select id="ptPoo"><option value="1">1 point</option><option value="2">2 points</option><option value="3">3 points</option></select></label>
         <label>Talking voice <select id="ptVoice"><option value="buttery">Warm</option><option value="airy">Soft</option><option value="rounded">Friendly</option><option value="glassy">Bright</option></select></label>
@@ -865,8 +865,8 @@ const PTSTEPS=[
 const PTSILLY=[{e:'🎮',t:'Keep playing'},{e:'🙈',t:'Hide behind the couch'},{e:'🍪',t:'Eat a cookie'},{e:'🛝',t:'Go down the slide'},{e:'📺',t:'Watch TV'}];
 const STICK=['🚀','⭐','🦖','🚒','🌈','🐶','🦄','🏆','🍦','🎈','🐸','🚂','🌟','🦁','🚜'];
 let PT=null;
-const ptN=()=>(S.pt&&S.pt.name)||'buddy';
-function ptInit(){S.pt=Object.assign({name:'',reward:'a chocolate',every:3,log:[],given:0,remind:60,pooPts:2,uw:''},S.pt||{});const P=S.pt;if(P.spent==null){P.spent=(P.given||0)*P.every}P.log.forEach(x=>{if(x.p==null)x.p=1})}
+const ptN=()=>(S.pt&&S.pt.name)||'Ambrose';
+function ptInit(){S.pt=Object.assign({name:'Ambrose',reward:'a chocolate',every:3,log:[],given:0,remind:60,pooPts:2,uw:''},S.pt||{});if(!S.pt.name)S.pt.name='Ambrose';const P=S.pt;if(P.spent==null){P.spent=(P.given||0)*P.every}P.log.forEach(x=>{if(x.p==null)x.p=1})}
 function ptStart(){ptInit();S.ptMode=S.ptMode||'steps';ptSetup()}
 function ptSetup(){clearAll();const m=S.ptMode;$$('#ptModes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  $('#ptSteps').hidden=m!=='steps'&&m!=='story';$('#ptChart').hidden=m!=='chart';$('#ptTimer').hidden=m!=='timer';
@@ -923,7 +923,7 @@ function ptLog(k,quiet){ptInit();const P=S.pt,st=k==='poo'?(Math.random()<.5?'�
  const msg=k==='poo'?`Poo in the potty! Wow, ${n}! That's a big one! ${P.pooPts>1?P.pooPts+' points!':''}`:k==='pee'?`Pee in the potty! Super job, ${n}!`:k==='try'?`Good trying, ${n}! Sitting on the potty is how we learn!`:`You told Mom or Dad! That's the best thing to do, ${n}!`;
  if(after>before){later(()=>{toast(`🎁 Reward time!<small>${esc(P.reward||'a reward')}</small>`,2600);sayH(`Wow! ${n} earned ${P.reward||'a reward'}! Ask a grown-up!`)},quiet?0:700);if(!quiet)sayH(msg)}else if(!quiet)sayH(msg);if(mode==='potty'&&S.ptMode==='chart')ptChart()}
 $$('.ptbtn').forEach(b=>b.addEventListener('click',()=>ptLog(b.dataset.t)));
-$('#ptName').addEventListener('input',e=>{S.pt.name=e.target.value.trim();save()});
+$('#ptName').addEventListener('input',e=>{S.pt.name=e.target.value.trim()||'Ambrose';save()});
 $('#ptReward').addEventListener('input',e=>{S.pt.reward=e.target.value.trim();save();ptChart()});
 $('#ptEvery').addEventListener('change',e=>{S.pt.every=+e.target.value;save();ptChart()});
 $('#ptVoice').addEventListener('change',e=>{S.voice=e.target.value;save();sayH(`Hi ${ptN()}! This is my voice. Do you have to go potty?`)});
@@ -1126,7 +1126,7 @@ addEventListener('resize',()=>{if(mode==='bd'&&BD.g){const cv=$('#bdCv'),r=$('#b
 const KB={text:'',seen:'',g:null};
 const KBX={MOM:'👩',MOMMY:'👩',MAMA:'👩',DAD:'👨',DADDY:'👨',PAPA:'👨',LOVE:'❤️',HI:'👋',HELLO:'👋',YES:'👍',NO:'🙅',ROCKET:'🚀',POTTY:'🚽',PIANO:'🎹',TIMER:'⏲️',CLOCK:'🕐',ROBOT:'🤖',BATTERY:'🔋',MARBLE:'🔮',DINO:'🦖',TRUCK:'🚚',TRAIN:'🚂',PLANE:'✈️',BUS:'🚌',CAKE:'🎂',POOP:'💩',POO:'💩',PEE:'💧',STAR:'⭐',HEART:'❤️',BABY:'👶',HOME:'🏠'};
 const kbLetter=c=>c==='A'?'ay':c;
-function kbFind(w){if(w.length<2)return null;const n=(S.pt&&S.pt.name||'').toUpperCase();if(n&&w===n)return {w,e:'🧒'};if(KBX[w])return {w,e:KBX[w]};if(w.length<3)return null;return POOL.find(p=>p.w===w)||null}
+function kbFind(w){if(w.length<2)return null;const n=(S.pt&&S.pt.name||'Ambrose').toUpperCase();if(w===n)return {w,e:'🧒'};if(KBX[w])return {w,e:KBX[w]};if(w.length<3)return null;return POOL.find(p=>p.w===w)||null}
 function kbStart(){S.kbMode=S.kbMode||'free';S.kbLay=S.kbLay||'abc';kbModes();kbKeys();kbSet(S.kbMode,true)}
 function kbModes(){const b=(k,l)=>`<button class="pick" data-m="${k}" aria-pressed="${S.kbMode===k}">${l}</button>`;$('#kbModes').innerHTML=b('free','⌨️ Type anything')+b('word','🔤 Type the word')+b('abc','🅰️ A to Z')+b('num','🔢 1 to 20')}
 function kbTools(){const g=S.kbMode!=='free';$('#kbTools').innerHTML=(g?`<button data-a="hear">🔊 Hear it</button><button data-a="next">⏭️ ${S.kbMode==='word'?'New word':'Start again'}</button>`:`<button data-a="read">🔊 Read it to me</button><button data-a="clear">🧽 Clear</button>`)+`<button data-a="lay">${S.kbLay==='abc'?'Keys: A B C':'Keys: Q W E R T Y'}</button>`}
