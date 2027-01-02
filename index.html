@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Number Rocket</title>
-<meta name="claude:search" content="A playful math and spelling game for preschoolers built around rockets and countdowns. Kids watch a rocket count down from any number up to 1000 or more and blast off, drag numbers into the right order to fix a countdown, including big ones like 347, 346, 345, count apples, add stars and take away balloons by dragging big number tiles into the answer box. They can learn the potty steps with a cartoon boy in red plaid pyjamas, read a gentle poo story, press a big I have to go potty button that calls a grown-up, keep a potty sticker chart that earns rewards, and set potty reminder timers. They can play a gentle falling-blocks stacking game with easy little blocks or bigger ones, filling rows to clear them and counting the lines. They can type on a big colourful keyboard or a real one, hear each letter, see a picture pop up when they type a real word like cat or mom, type picture words, and type A to Z and 1 to 20 with the next key glowing. They can draw and paint with crayons, rainbow and glitter brushes and a paint bucket, print number and picture stamps, stick on movable stickers, trace big numbers and letters, and save their drawings. They can colour 30 smooth cartoon pictures by number, like a rocket, a cat, a dinosaur and a rainbow, plus 36 pixel pictures. They can press numbers on a big calculator, type numbers and sums on a keypad, and set countdown timers in seconds or minutes with timer missions. They can keep a robot's battery charged as it counts down, filling it back up by holding a plug or working out how many more make 10. They can play a colourful piano with real piano sounds, learn songs like Twinkle Twinkle by tapping the glowing key, and play a speeding-up Rush mode with falling notes. They can steer a marble down a marble run with loops, jumps and a spiral funnel by solving simple addition and take away sums like 3 + 2, or picking the next letter of a word, finish simple picture sentences like the girl sleeps in the bed, and spell over 300 picture words like cat, apple and giraffe by dragging letter tiles. Bright blue sky, chunky rounded numbers and friendly sounds, like a toddler learning app.">
+<meta name="claude:search" content="A playful math and spelling game for preschoolers built around rockets and countdowns. Kids watch a rocket count down from any number up to 1000 or more and blast off, drag numbers into the right order to fix a countdown, including big ones like 347, 346, 345, count apples, add stars and take away balloons by dragging big number tiles into the answer box. They can learn the potty steps with a cartoon boy in red plaid pyjamas, read a gentle poo story, press a big I have to go potty button that calls a grown-up, keep a potty sticker chart that earns rewards, and set potty reminder timers. They can play with a pretend phone that has a lock screen with a big clock and the date, swipe up and type a passcode, then open a weather app, a calculator, an analog clock with a stopwatch and a days of the week app. They can play a gentle falling-blocks stacking game with easy little blocks or bigger ones, filling rows to clear them and counting the lines. They can type on a big colourful keyboard or a real one, hear each letter, see a picture pop up when they type a real word like cat or mom, type picture words, and type A to Z and 1 to 20 with the next key glowing. They can draw and paint with crayons, rainbow and glitter brushes and a paint bucket, print number and picture stamps, stick on movable stickers, trace big numbers and letters, and save their drawings. They can colour 30 smooth cartoon pictures by number, like a rocket, a cat, a dinosaur and a rainbow, plus 36 pixel pictures. They can press numbers on a big calculator, type numbers and sums on a keypad, and set countdown timers in seconds or minutes with timer missions. They can keep a robot's battery charged as it counts down, filling it back up by holding a plug or working out how many more make 10. They can play a colourful piano with real piano sounds, learn songs like Twinkle Twinkle by tapping the glowing key, and play a speeding-up Rush mode with falling notes. They can steer a marble down a marble run with loops, jumps and a spiral funnel by solving simple addition and take away sums like 3 + 2, or picking the next letter of a word, finish simple picture sentences like the girl sleeps in the bed, and spell over 300 picture words like cat, apple and giraffe by dragging letter tiles. Bright blue sky, chunky rounded numbers and friendly sounds, like a toddler learning app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -215,6 +215,98 @@ main{--t:clamp(58px,15vw,84px)}
 .cbh2{margin-top:22px}
 
 
+
+/* my phone */
+#s-ph{display:flex;flex-direction:column;align-items:center}
+#s-ph[hidden]{display:none}
+.phone{position:relative;width:min(100%,430px,calc((100vh - 110px)*.48));aspect-ratio:9/18.6;border-radius:46px;background:#0b0f1a;padding:10px;box-shadow:0 0 0 3px #3b4254,0 14px 30px rgba(0,0,0,.35)}
+.phscr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;color:#fff;font-family:"Baloo 2",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;container-type:inline-size}
+.phscr>div{position:absolute;inset:0;display:flex;flex-direction:column}
+.phwall{background:radial-gradient(120% 70% at 50% 110%,#ff8fc7 0,#8338ec 38%,#1b2a6b 70%,#0b1437 100%)}
+.phwall::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff9,transparent),radial-gradient(1.5px 1.5px at 70% 18%,#fff8,transparent),radial-gradient(2px 2px at 85% 45%,#fff7,transparent),radial-gradient(1.5px 1.5px at 35% 60%,#fff6,transparent),radial-gradient(2px 2px at 60% 75%,#fff5,transparent),radial-gradient(1.5px 1.5px at 12% 80%,#fff6,transparent)}
+.phbar{display:flex;justify-content:space-between;align-items:center;padding:4cqw 8cqw 0;font:700 4cqw/1 "Baloo 2";position:relative;z-index:2}
+.phisl{position:absolute;top:2.6cqw;left:50%;transform:translateX(-50%);width:28cqw;height:7.5cqw;background:#000;border-radius:5cqw;z-index:3}
+.phbat{display:inline-flex;align-items:center;gap:1cqw}.phbat i{display:inline-block;width:6.5cqw;height:3.2cqw;border:.5cqw solid #fff;border-radius:1cqw;position:relative}.phbat i::after{content:"";position:absolute;inset:.4cqw;right:1cqw;background:#5cc96b;border-radius:.4cqw}
+.phdate{margin-top:7cqw;text-align:center;font:700 5.4cqw/1.1 "Baloo 2";position:relative}
+.phtime{text-align:center;font:800 24cqw/1 "Baloo 2";letter-spacing:-.5cqw;position:relative;text-shadow:0 .6cqw 2cqw rgba(0,0,0,.25)}
+.phwid{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:3cqw 7cqw;position:relative}
+.phwid button{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:5cqw;padding:2.5cqw;color:#fff;text-align:left;font:700 3.8cqw/1.1 "Baloo 2";display:flex;align-items:center;gap:2cqw;min-height:16cqw}
+.phwid button b{font-size:7cqw;line-height:1}
+.phwid small{display:block;font-size:3.2cqw;opacity:.85}
+.phlow{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 9cqw 4cqw;position:relative}
+.phlow .rnd{width:13cqw;height:13cqw;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;font-size:6cqw}
+.phlow .rnd.on{background:#fff;color:#000}
+.phswipe{text-align:center;font:700 4cqw/1 "Baloo 2";opacity:.9;animation:phup 1.6s ease-in-out infinite}
+.phhome{width:36cqw;height:1.6cqw;border-radius:1cqw;background:#fff;margin:0 auto 2.2cqw;opacity:.9;position:relative}
+@keyframes phup{50%{transform:translateY(-1.5cqw);opacity:.6}}
+.phlight{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff 0,#fffbe6 45%,#ffe9a8 100%);z-index:5;display:grid;place-items:center;color:#14213d;font:800 6cqw "Baloo 2"}
+.phpass{align-items:center;background:rgba(11,20,55,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.phpass h3{margin:16cqw 0 3cqw;font:700 5.6cqw "Baloo 2"}
+.phdots{display:flex;gap:4cqw;margin-bottom:6cqw}.phdots i{width:3.6cqw;height:3.6cqw;border-radius:50%;border:.5cqw solid #fff}.phdots i.on{background:#fff}
+.phdots.no{animation:shake .35s}
+.phkeys{display:grid;grid-template-columns:repeat(3,19cqw);gap:4.5cqw 6cqw}
+.phkeys button{width:19cqw;height:19cqw;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font:600 8.5cqw/1 "Baloo 2";transition:background .1s}
+.phkeys button:active,.phkeys button.hit{background:rgba(255,255,255,.55)}
+.phkeys .txt{background:none;font-size:4.4cqw}
+.phgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5cqw 2cqw;padding:12cqw 5cqw 0;position:relative}
+.phapp{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;color:#fff;font:700 3.2cqw/1.1 "Baloo 2";background:none}
+.phapp span{width:16cqw;height:16cqw;border-radius:4.2cqw;display:grid;place-items:center;font-size:9cqw;box-shadow:0 1cqw 2.5cqw rgba(0,0,0,.25)}
+.phapp span svg{width:11cqw;height:11cqw}
+.phdock{margin:auto 4cqw 3cqw;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:8cqw;padding:3.5cqw 3cqw;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.phdock .phapp b{display:none}
+.phappv{background:#000}
+.phhead{display:flex;align-items:center;gap:2cqw;padding:13cqw 5cqw 2cqw;font:800 7cqw/1 "Baloo 2"}
+.phhead button{background:none;color:#ffb340;font:700 4.6cqw "Baloo 2";padding:0}
+.phbody{flex:1;overflow-y:auto;padding:0 5cqw 4cqw;touch-action:pan-y}
+/* calculator */
+.phcd{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 7cqw 2cqw;font:300 20cqw/1 "Baloo 2";word-break:break-all;text-align:right}
+.phcd.sm{font-size:13cqw}
+.phck{display:grid;grid-template-columns:repeat(4,1fr);gap:3.2cqw;padding:0 4.5cqw 9cqw}
+.phck button{aspect-ratio:1;border-radius:50%;background:#333;color:#fff;font:600 8.4cqw/1 "Baloo 2"}
+.phck button.phop{background:#ff9f0a;font-size:9.5cqw}.phck button.phop.sel{background:#fff;color:#ff9f0a}
+.phck button.fn{background:#a5a5a5;color:#000;font-size:7cqw}
+.phck button.zero{grid-column:span 2;aspect-ratio:auto;border-radius:12cqw;text-align:left;padding-left:7.5cqw}
+.phck button:active{filter:brightness(1.4)}
+/* clock */
+.phclk{width:70cqw;height:70cqw;margin:2cqw auto 3cqw;display:block}
+.phdig{text-align:center;font:800 14cqw/1 "Baloo 2"}
+.phsub{text-align:center;font:700 4.6cqw/1.2 "Baloo 2";opacity:.8;margin:1cqw 0 4cqw}
+.phbtns{display:flex;gap:3cqw;justify-content:center;flex-wrap:wrap}
+.phbtns button{background:#1c1c1e;color:#fff;border-radius:6cqw;padding:2.6cqw 5cqw;font:700 4.6cqw/1 "Baloo 2"}
+.phbtns button.phgo{background:#1f5f2a;color:#6fe08a}.phbtns button.phstop{background:#5e1c1c;color:#ff8a80}
+.phsw{text-align:center;font:600 17cqw/1 "Baloo 2";font-variant-numeric:tabular-nums;margin:6cqw 0 5cqw}
+.phtabs{display:flex;gap:2cqw;justify-content:center;margin:0 0 3cqw}
+.phtabs button{background:#1c1c1e;color:#aaa;border-radius:5cqw;padding:1.6cqw 4cqw;font:700 4cqw "Baloo 2"}
+.phtabs button[aria-pressed=true]{background:#ff9f0a;color:#000}
+/* weather */
+.phwx{background:linear-gradient(#3a86ff,#7cc0ff)}
+.phwx.night{background:linear-gradient(#0b1437,#2a3f8f)}
+.phwx.rain{background:linear-gradient(#56657f,#8d9bb3)}
+.phwxnow{text-align:center}
+.phwxnow .phbig{font-size:26cqw;line-height:1.1}
+.phwxnow .tmp{font:300 20cqw/1 "Baloo 2"}
+.phwxnow .cond{font:700 6cqw/1.2 "Baloo 2"}
+.phwxnow .place{font:700 5cqw/1.2 "Baloo 2";opacity:.9}
+.phcard{background:rgba(255,255,255,.18);border-radius:5cqw;padding:3cqw 4cqw;margin-top:4cqw}
+.phcard h4{margin:0 0 2cqw;font:700 3.8cqw "Baloo 2";opacity:.85}
+.phday{display:flex;align-items:center;gap:3cqw;padding:1.6cqw 0;border-top:1px solid rgba(255,255,255,.2);font:700 4.6cqw "Baloo 2";width:100%;background:none;color:#fff;text-align:left}
+.phday:first-of-type{border-top:0}
+.phday em{font-style:normal;font-size:7cqw;width:10cqw;text-align:center}.phday span{flex:1}
+.phpick{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw}
+.phpick button{background:rgba(255,255,255,.25);border-radius:4cqw;padding:2cqw 1cqw;color:#fff;font:700 3.6cqw/1.1 "Baloo 2"}
+.phpick button b{display:block;font-size:9cqw;line-height:1.1}
+.phpick button[aria-pressed=true]{background:#fff;color:#14213d}
+.phnote{font:600 3.4cqw/1.3 "Baloo 2";opacity:.85;margin-top:2cqw}
+.phset{display:flex;gap:2cqw;flex-wrap:wrap;margin-top:2cqw}
+.phset input{flex:1;min-width:0;border-radius:3cqw;border:0;padding:2cqw 3cqw;font:600 16px "Baloo 2"}
+.phset button{background:#fff;color:#14213d;border-radius:3cqw;padding:2cqw 3cqw;font:700 3.8cqw "Baloo 2"}
+/* days */
+.phdays{display:flex;flex-direction:column;gap:2.2cqw}
+.phdays button{display:flex;align-items:center;gap:3cqw;border-radius:4.5cqw;padding:2.2cqw 4cqw;color:#fff;font:800 6cqw/1.1 "Baloo 2";text-align:left;transition:transform .15s,box-shadow .15s}
+.phdays button i{font-style:normal;font-size:4cqw;margin-left:auto;background:rgba(0,0,0,.25);border-radius:3cqw;padding:.6cqw 2.4cqw}
+.phdays button.lit{transform:scale(1.05);box-shadow:0 0 0 1cqw #fff}
+.phdays button.today{outline:1cqw solid #ffd23f}
+.phmon{text-align:center;font:700 4.6cqw/1.2 "Baloo 2";margin:3cqw 0 0;opacity:.9}
 /* block drop */
 .bdtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px}
 .bdtop .pick{font-size:clamp(14px,3.6vw,18px);padding:4px 10px;height:46px;min-width:0;border-radius:16px}
@@ -579,6 +671,9 @@ main{--t:clamp(58px,15vw,84px)}
     </div>
   </section>
 
+  <section class="screen" id="s-ph" hidden>
+    <div class="phone"><div class="phscr" id="phScr"></div></div>
+  </section>
   <section class="screen" id="s-bd" hidden>
     <div class="bdtop" id="bdOpts"></div>
     <div class="bdwrap">
@@ -711,6 +806,7 @@ const MODES=[
  {id:'runS',name:'Spelling marble run',sub:'Pick the next letter',pic:`<svg viewBox="0 0 64 44" style="height:50px;width:auto"><path d="M6 12 L58 26" stroke="#14213d" stroke-width="10" stroke-linecap="round"/><path d="M6 12 L58 26" stroke="#ff9f1c" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="8" r="7.5" fill="#3a86ff" stroke="#14213d" stroke-width="2"/><circle cx="21.5" cy="5.5" r="2.2" fill="#fff" opacity=".8"/></svg><span style="color:#8338ec;font-size:30px">C·A·?</span>`},
  {id:'sent',name:'Finish it',sub:'Pick the word that fits',pic:`<span style="color:#ff9f1c;font-size:30px">The cat says ___</span>`},
  {id:'potty',name:'Potty time',sub:'Potty steps, sticker chart and rewards',pic:`<span style="font-size:44px">🚽</span>`},
+ {id:'ph',name:'My phone',sub:'Clock, weather, days and more',pic:`<svg viewBox="0 0 30 50" style="height:50px;width:auto"><rect x="1.5" y="1.5" width="27" height="47" rx="6" fill="#8338ec" stroke="#14213d" stroke-width="3"/><rect x="11" y="4.5" width="8" height="2.5" rx="1.2" fill="#14213d"/><text x="15" y="24" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="10" fill="#fff">9:41</text><rect x="6" y="30" width="8" height="7" rx="2" fill="#ffd23f"/><rect x="16" y="30" width="8" height="7" rx="2" fill="#5cc96b"/><rect x="10" y="43" width="10" height="1.6" rx=".8" fill="#fff"/></svg>`},
  {id:'bd',name:'Block drop',sub:'Stack blocks, fill the rows',pic:`<svg viewBox="0 0 48 48" style="height:48px;width:auto">${[[0,3,'#ff4d4d'],[1,3,'#ff4d4d'],[2,3,'#3a86ff'],[3,3,'#3a86ff'],[0,2,'#ff4d4d'],[3,2,'#3a86ff'],[1,1,'#ffd23f'],[2,1,'#ffd23f'],[1,0,'#ffd23f'],[2,2,'#5cc96b']].map(([x,y,c])=>`<rect x="${x*12+1}" y="${y*12+1}" width="10" height="10" rx="2.5" fill="${c}" stroke="#14213d" stroke-width="1.5"/>`).join('')}</svg>`},
  {id:'kb',name:'Keyboard',sub:'Type letters and words',pic:`<svg viewBox="0 0 64 40" style="height:44px;width:auto"><rect x="2" y="2" width="60" height="36" rx="6" fill="#14213d"/>${[0,1,2,3,4,5].map(i=>`<rect x="${6+i*9.4}" y="7" width="7.5" height="7.5" rx="2" fill="${['#ff4d4d','#ffd23f','#5cc96b','#3a86ff','#8338ec','#ff9f1c'][i]}"/>`).join('')}${[0,1,2,3,4].map(i=>`<rect x="${10+i*9.4}" y="17" width="7.5" height="7.5" rx="2" fill="#fff"/>`).join('')}<rect x="16" y="28" width="32" height="6" rx="2" fill="#fff"/></svg>`},
  {id:'draw',name:'Draw & stickers',sub:'Paint, stamps and stickers',pic:`<span style="font-size:44px">🎨</span>`},
@@ -800,7 +896,7 @@ function go(m){clearAll();mrStop();pnStop();bdStop();mode=m;$('#home').hidden=m=
  const scr=m==='count'||m==='add'||m==='take'?'quiz':m.startsWith('run')?'run':m;
  $$('.screen').forEach(s=>s.hidden=s.id!=='s-'+scr);
  resetRockets();window.scrollTo(0,0);
- if(m==='bd')bdStart();else if(m==='kb')kbStart();else if(m==='draw')drawStart();else if(m==='potty')ptStart();else if(m==='cbn')cbStart();else if(m==='calc')caStart();else if(m==='bat')btStart();else if(m==='piano')pnStart();else if(scr==='run')mrStart();else if(m==='sent')newSent();else if(m==='spell')newSpell();else if(m==='cd')cdReady();else if(m==='ord')newOrder();else if(scr==='quiz')newQuiz();}
+ if(m==='ph')phStart();else if(m==='bd')bdStart();else if(m==='kb')kbStart();else if(m==='draw')drawStart();else if(m==='potty')ptStart();else if(m==='cbn')cbStart();else if(m==='calc')caStart();else if(m==='bat')btStart();else if(m==='piano')pnStart();else if(scr==='run')mrStart();else if(m==='sent')newSent();else if(m==='spell')newSpell();else if(m==='cd')cdReady();else if(m==='ord')newOrder();else if(scr==='quiz')newQuiz();}
 function resetRockets(){$$('[data-rocket]').forEach(r=>{r.classList.remove('go','fly');r.style.transform=''})}
 function launch(r,done){r.classList.add('go');whoosh();later(()=>r.classList.add('fly'),700);later(()=>{confetti();},900);later(()=>{r.classList.remove('go','fly');r.style.transition='none';r.style.transform='translateY(40px)';r.style.opacity='0';requestAnimationFrame(()=>{r.style.transition='transform .6s, opacity .6s';r.style.transform='';r.style.opacity=''});done&&done()},3300)}
 
@@ -1060,6 +1156,125 @@ $('#cbPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  pick();CB.sel=b.dataset.c;cbPal();cbHL();const k=CB.pc.used.indexOf(CB.sel);say(S.cbSum?`${CB.sums[k].replace('+',' plus ')}. That's ${k+1}, ${CBN[CB.sel]}`:`${k+1}, ${CBN[CB.sel]}`)});
 $('#cbOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S[k]=+b.dataset.v;save();pick();cbOpts();if(k==='cbSum'&&CB&&!CB.done)cbPal()});
 $('#cbBack').addEventListener('click',()=>{pick();cbGallery()});
+
+/* my phone: a pretend phone with a lock screen, passcode and little apps */
+const PH={v:'lock',code:'',light:false,calc:{cur:'0',prev:null,op:null,fresh:true},sw:{on:false,t0:0,acc:0},clkTab:'clock',wx:null,wxBusy:false};
+const PH_DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const PH_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PH_DCOL=['#ff4d4d','#ff9f1c','#e0a800','#2e9e4f','#3a86ff','#8338ec','#ff5fa8'];
+const PH_ORD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth','twenty first','twenty second','twenty third','twenty fourth','twenty fifth','twenty sixth','twenty seventh','twenty eighth','twenty ninth','thirtieth','thirty first'];
+const PH_WX={sun:['☀️','Sunny','sunny'],pcloud:['⛅','Partly cloudy','partly cloudy'],cloud:['☁️','Cloudy','cloudy'],fog:['🌫️','Foggy','foggy'],rain:['🌧️','Rainy','rainy'],snow:['❄️','Snowy','snowy'],storm:['⛈️','Stormy','stormy'],wind:['💨','Windy','windy']};
+const phWxCode=c=>c===0||c===1?'sun':c===2?'pcloud':c===3?'cloud':c===45||c===48?'fog':(c>=51&&c<=67)||(c>=80&&c<=82)?'rain':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'cloud';
+const ph2=n=>String(n).padStart(2,'0');
+function phTimeTxt(d){const h=d.getHours()%12||12,m=d.getMinutes();return `${h}:${ph2(m)}`}
+function phSayTime(d=new Date()){const h=d.getHours(),h12=h%12||12,m=d.getMinutes(),part=h<12?'in the morning':h<17?'in the afternoon':h<20?'in the evening':'at night';
+ return `It's ${h12} ${m===0?"o'clock":m<10?'oh '+m:m}, ${part}.`}
+function phSayDate(d=new Date()){return `Today is ${PH_DAYS[d.getDay()]}, ${PH_MON[d.getMonth()]} ${PH_ORD[d.getDate()]}.`}
+const phScr=()=>$('#phScr');
+function phStart(){S.ph=Object.assign({unit:'F',pretend:'',place:'',lat:null,lon:null},S.ph||{});PH.v='lock';PH.code='';PH.light=false;phRender();phWxLoad();say('Swipe up to open your phone!')}
+setInterval(()=>{if(mode!=='ph')return;const t=$('#phT');if(t)t.textContent=phTimeTxt(new Date());const st=$('#phSt');if(st)st.textContent=phTimeTxt(new Date());if(PH.v==='clock')phClockDraw()},1000);
+function phBar(dark){return `<div class="phisl"></div><div class="phbar" style="${dark?'':''}"><span id="phSt">${phTimeTxt(new Date())}</span><span class="phbat">📶 <i></i></span></div>`}
+function phRender(){const S2=phScr(),d=new Date(),v=PH.v;let h='';
+ if(v==='lock'||v==='pass'){const wx=phWxNow();
+  h=`<div class="phwall" id="phLock"><div class="phisl"></div><div class="phbar"><span></span><span class="phbat">📶 <i></i></span></div>
+   <div class="phdate">${PH_DAYS[d.getDay()]}, ${PH_MON[d.getMonth()]} ${d.getDate()}</div><div class="phtime" id="phT">${phTimeTxt(d)}</div>
+   <div class="phwid"><button data-o="weather"><b>${wx?wx.e:'🌤️'}</b><span>${wx?wx.t:'Weather'}<small>${wx?wx.c:'Tap to see'}</small></span></button><button data-o="days"><b>📅</b><span>${PH_DAYS[d.getDay()]}<small>Days of the week</small></span></button></div>
+   <div class="phlow"><button class="rnd${PH.light?' on':''}" data-o="light" aria-label="Flashlight">🔦</button><div class="phswipe">⌃<br>Swipe up to open</div><button class="rnd" data-o="clock" aria-label="Clock">⏰</button></div><div class="phhome"></div>
+   ${PH.light?'<div class="phlight" data-o="light">🔦 Flashlight on!<br><small>Tap to turn off</small></div>':''}</div>`;
+  if(v==='pass')h+=`<div class="phpass"><h3>Type your passcode</h3><div class="phdots" id="phDots">${[0,1,2,3].map(i=>`<i class="${i<PH.code.length?'on':''}"></i>`).join('')}</div>
+   <div class="phkeys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="txt" data-k="back">Back</button><button data-k="0">0</button><button class="txt" data-k="del">⌫</button></div></div>`}
+ else if(v==='home'){const A=(o,bg,ic,l)=>`<button class="phapp" data-o="${o}"><span style="background:${bg}">${ic}</span><b>${l}</b></button>`;
+  h=`<div class="phwall">${phBar()}<div class="phgrid">${A('weather','linear-gradient(#3a86ff,#7cc0ff)','🌤️','Weather')}${A('calc','#1c1c1e','🧮','Calculator')}${A('clock','#000','⏰','Clock')}${A('days','#fff','📅','Days')}
+   ${A('g:calc','#ff9f1c','⏲️','Timer')}${A('g:piano','#14213d','🎹','Piano')}${A('g:draw','#fff','🎨','Draw')}${A('g:bd','#8338ec','🧱','Blocks')}${A('g:kb','#2ec4b6','⌨️','Type')}${A('g:cd','#ff4d4d','🚀','Blast off')}${A('g:potty','#fff','🚽','Potty')}${A('g:cbn','#ffd23f','🖍️','Colour')}</div>
+   <div class="phdock">${A('lock','#5cc96b','🔒','Lock')}${A('weather','linear-gradient(#3a86ff,#7cc0ff)','🌤️','Weather')}${A('calc','#1c1c1e','🧮','Calculator')}${A('clock','#000','⏰','Clock')}</div><div class="phhome"></div></div>`}
+ else{const head=(t)=>`<div class="phisl"></div><div class="phhead"><button data-o="home">‹ Home</button><span style="margin-left:auto">${t}</span></div>`;
+  if(v==='calc'){const C=PH.calc;h=`<div class="phappv">${head('')}<div class="phcd${C.cur.length>7?' sm':''}" id="phCd">${phFmt(C.cur)}</div><div class="phck">${[['AC','fn'],['+/−','fn'],['%','fn'],['÷','phop'],['7'],['8'],['9'],['×','phop'],['4'],['5'],['6'],['−','phop'],['1'],['2'],['3'],['+','phop'],['0','zero'],['.'],['=','phop']].map(([k,c=''])=>`<button class="${c}${c==='phop'&&C.op===k&&C.fresh?' sel':''}" data-c="${k}">${k}</button>`).join('')}</div><div class="phhome"></div></div>`}
+  else if(v==='clock'){const T=PH.clkTab;h=`<div class="phappv">${head('Clock')}<div class="phtabs"><button data-t="clock" aria-pressed="${T==='clock'}">Clock</button><button data-t="sw" aria-pressed="${T==='sw'}">Stopwatch</button></div><div class="phbody">`+
+   (T==='clock'?`<svg class="phclk" id="phClk" viewBox="0 0 200 200"></svg><div class="phdig" id="phDig">${phTimeTxt(d)}</div><div class="phsub">${d.getHours()<12?'Morning':d.getHours()<17?'Afternoon':d.getHours()<20?'Evening':'Night'}</div><div class="phbtns"><button data-a="saytime">🔊 What time is it?</button></div>`
+   :`<div class="phsw" id="phSw">${phSwTxt()}</div><div class="phbtns"><button data-a="swgo" class="${PH.sw.on?'phstop':'phgo'}">${PH.sw.on?'Stop':'Start'}</button><button data-a="swreset">Reset</button></div>`)+`</div><div class="phhome"></div></div>`}
+  else if(v==='days'){const t=d.getDay();h=`<div class="phappv" style="background:#0b1437">${head('Days')}<div class="phbody"><div class="phdays">${[1,2,3,4,5,6,0].map(i=>`<button data-d="${i}" class="${i===t?'today':''}" style="background:${PH_DCOL[i]}">${PH_DAYS[i]}${i===t?'<i>Today</i>':i===(t+1)%7?'<i>Tomorrow</i>':i===(t+6)%7?'<i>Yesterday</i>':''}</button>`).join('')}</div>
+   <div class="phbtns" style="margin-top:4cqw"><button data-a="today">Today is…</button><button data-a="tomorrow">Tomorrow is…</button><button data-a="yesterday">Yesterday was…</button><button data-a="sing">🎵 Sing the days</button></div>
+   <p class="phmon">📅 ${PH_MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</p></div><div class="phhome"></div></div>`}
+  else if(v==='weather'){h=phWxView(head)}}
+ S2.innerHTML=h;if(v==='clock'&&PH.clkTab==='clock')phClockDraw()}
+function phFmt(v){if(v==='Oops')return v;const [a,b]=String(v).split('.');const n=a.replace('-','');return (a.startsWith('-')?'-':'')+n.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b!==undefined?'.'+b:'')}
+function phCalc(k){const C=PH.calc;const num=()=>parseFloat(C.cur)||0;const opW={'+':'plus','−':'minus','×':'times','÷':'divided by'};
+ const doOp=()=>{if(C.op==null||C.prev==null)return;const a=C.prev,b=num();let r=C.op==='+'?a+b:C.op==='−'?a-b:C.op==='×'?a*b:b===0?NaN:a/b;C.cur=isNaN(r)?'Oops':String(+r.toFixed(8));C.prev=null;C.op=null};
+ if(/^[0-9]$/.test(k)){if(C.fresh||C.cur==='0'||C.cur==='Oops'){C.cur=k;C.fresh=false}else if(C.cur.replace(/[-.]/g,'').length<9)C.cur+=k;say(k)}
+ else if(k==='.'){if(C.fresh){C.cur='0.';C.fresh=false}else if(!C.cur.includes('.'))C.cur+='.';tone(500,.04,'triangle',.08)}
+ else if(k==='AC'){C.cur='0';C.prev=null;C.op=null;C.fresh=true;say('clear')}
+ else if(k==='+/−'){if(C.cur!=='0'&&C.cur!=='Oops')C.cur=C.cur.startsWith('-')?C.cur.slice(1):'-'+C.cur}
+ else if(k==='%'){C.cur=String(num()/100)}
+ else if(opW[k]){if(C.op&&!C.fresh)doOp();C.prev=num();C.op=k;C.fresh=true;say(opW[k])}
+ else if(k==='='){if(C.op!=null){const a=C.prev,b=num(),o=C.op;doOp();C.fresh=true;say(C.cur==='Oops'?"Oops! You can't divide by zero":`${phN(a)} ${opW[o]} ${phN(b)} equals ${phN(C.cur)}`)}}
+ phRender()}
+const phN=v=>{const n=+v;return Number.isInteger(n)&&n>=0&&n<=9999?String(n):String(v).replace('-','minus ').replace('.',' point ')};
+function phClockDraw(){const sv=$('#phClk');if(!sv)return;const d=new Date(),h=d.getHours()%12,m=d.getMinutes(),s2=d.getSeconds();let g='<circle cx="100" cy="100" r="96" fill="#fff"/><circle cx="100" cy="100" r="96" fill="none" stroke="#ff9f0a" stroke-width="5"/>';
+ for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;g+=`<text x="${100+76*Math.cos(a)}" y="${100+76*Math.sin(a)}" text-anchor="middle" dominant-baseline="central" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="${PH_DCOL[i%7]}">${i}</text>`}
+ for(let i=0;i<60;i++){if(i%5===0)continue;const a=i*6*Math.PI/180;g+=`<line x1="${100+92*Math.sin(a)}" y1="${100-92*Math.cos(a)}" x2="${100+88*Math.sin(a)}" y2="${100-88*Math.cos(a)}" stroke="#bbb" stroke-width="1.5"/>`}
+ const hand=(deg,len,w,c)=>{const a=deg*Math.PI/180;return `<line x1="100" y1="100" x2="${100+len*Math.sin(a)}" y2="${100-len*Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+ g+=hand((h+m/60)*30,46,8,'#14213d')+hand((m+s2/60)*6,66,5.5,'#3a86ff')+hand(s2*6,74,2,'#ff4d4d')+'<circle cx="100" cy="100" r="6" fill="#14213d"/>';sv.innerHTML=g;const dg=$('#phDig');if(dg)dg.textContent=phTimeTxt(d)}
+function phSwMs(){return PH.sw.acc+(PH.sw.on?performance.now()-PH.sw.t0:0)}
+function phSwTxt(){const ms=phSwMs(),m=Math.floor(ms/60000),s2=Math.floor(ms/1000)%60,cs=Math.floor(ms/10)%100;return `${ph2(m)}:${ph2(s2)}.${ph2(cs)}`}
+function phSwLoop(){if(!PH.sw.on||mode!=='ph')return;const e=$('#phSw');if(e)e.textContent=phSwTxt();const sec=Math.floor(phSwMs()/1000);if(sec!==PH.sw.last){PH.sw.last=sec;if(sec>0&&sec<=60&&$('#phSw'))say(String(sec))}requestAnimationFrame(phSwLoop)}
+/* weather: real weather where the page may fetch it, otherwise "what do you see outside?" */
+function phWxNow(){if(PH.wx&&PH.wx.cur){const w=PH_WX[PH.wx.cur.k];return {e:w[0],t:`${Math.round(PH.wx.cur.t)}°`,c:w[1]}}if(S.ph&&S.ph.pretend){const w=PH_WX[S.ph.pretend];return {e:w[0],t:w[1],c:'Today'}}return null}
+async function phWxLoad(force){const P=S.ph;if(PH.wxBusy||P.lat==null)return;if(!force&&PH.wx&&Date.now()-PH.wx.at<20*60000)return;PH.wxBusy=true;
+ try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${P.lat}&longitude=${P.lon}&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=${P.unit==='C'?'celsius':'fahrenheit'}&wind_speed_unit=mph&timezone=auto&forecast_days=7`;
+  const j=await (await fetch(u)).json();let k=phWxCode(j.current.weather_code);if(j.current.wind_speed_10m>22&&(k==='sun'||k==='pcloud'||k==='cloud'))k='wind';
+  PH.wx={at:Date.now(),cur:{t:j.current.temperature_2m,k,day:j.current.is_day},days:j.daily.time.map((t,i)=>({t,k:phWxCode(j.daily.weather_code[i]),hi:j.daily.temperature_2m_max[i],lo:j.daily.temperature_2m_min[i]}))}}catch(e){PH.wx={at:Date.now(),err:true}}
+ PH.wxBusy=false;if(mode==='ph'&&(PH.v==='weather'||PH.v==='lock'))phRender()}
+function phWxView(head){const P=S.ph,W=PH.wx;let cls='phwx',body='';
+ if(W&&W.cur){const w=PH_WX[W.cur.k];if(!W.cur.day)cls+=' night';else if(['rain','storm','cloud','fog'].includes(W.cur.k))cls+=' rain';
+  body=`<div class="phwxnow"><div class="place">${esc(P.place||'My town')}</div><div class="phbig">${w[0]}</div><div class="tmp">${Math.round(W.cur.t)}°</div><div class="cond">${w[1]}</div></div>
+   <div class="phbtns" style="margin-top:3cqw"><button data-a="saywx">🔊 Tell me the weather</button></div>
+   <div class="phcard"><h4>📅 THIS WEEK</h4>${W.days.map((x,i)=>{const dd=new Date(x.t+'T12:00');return `<button class="phday" data-wd="${i}"><span>${i===0?'Today':PH_DAYS[dd.getDay()]}</span><em>${PH_WX[x.k][0]}</em><b>${Math.round(x.lo)}° – ${Math.round(x.hi)}°</b></button>`}).join('')}</div>`}
+ else{const p=P.pretend;body=`<div class="phwxnow"><div class="phbig">${p?PH_WX[p][0]:'🌤️'}</div><div class="cond">${p?`Today is ${PH_WX[p][1].toLowerCase()}!`:'What is the weather today?'}</div></div>
+   <div class="phcard"><h4>👀 LOOK OUTSIDE! WHAT DO YOU SEE?</h4><div class="phpick">${Object.entries(PH_WX).map(([k,w])=>`<button data-px="${k}" aria-pressed="${p===k}"><b>${w[0]}</b>${w[1]}</button>`).join('')}</div></div>`;
+  if(PH.wxBusy)body+=`<p class="phnote">Getting the weather…</p>`;else if(W&&W.err)body+=`<p class="phnote">The real weather can't load here, so let's look outside!</p>`}
+ body+=`<details class="phcard"><summary style="font:700 3.8cqw 'Baloo 2'">Grown-ups: real weather</summary><p class="phnote">Type your town to show the real weather (saved on this device only).</p><div class="phset"><input id="phTown" placeholder="Town name" value="${esc(P.place||'')}" autocomplete="off"><button data-a="town">Save</button></div><div class="phset"><button data-a="unit">Show °${P.unit==='F'?'C':'F'}</button>${P.lat!=null?'<button data-a="notown">Forget town</button>':''}</div><p class="phnote" id="phTownMsg"></p></details>`;
+ return `<div class="${cls}">${head('Weather')}<div class="phbody">${body}</div><div class="phhome"></div></div>`}
+async function phTown(){const q=$('#phTown').value.trim();if(!q)return;const M=$('#phTownMsg');M.textContent='Looking…';
+ try{const j=await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`)).json();const r=j.results&&j.results[0];if(!r){M.textContent="Couldn't find that town. Try another spelling.";return}
+  S.ph.lat=r.latitude;S.ph.lon=r.longitude;S.ph.place=r.name;save();PH.wx=null;M.textContent='Saved!';await phWxLoad(true)}catch(e){M.textContent="The weather can't load here. It works in the app on his tablet."}}
+function phSayWx(){const W=PH.wx;if(W&&W.cur){const w=PH_WX[W.cur.k];say(`It's ${w[2]} and ${Math.round(W.cur.t)} degrees.`)}}
+function phOpen(o){if(o==='light'){PH.light=!PH.light;tone(PH.light?880:440,.06,'triangle',.1);phRender();if(PH.light)say('Flashlight on!');return}
+ if(o.startsWith('g:')){pick();go(o.slice(2));return}
+ if(o==='lock'){PH.v='lock';PH.code='';tone(300,.08,'square',.06);phRender();return}
+ if((PH.v==='lock')&&o!=='home'){PH.next=o;phUnlock();return}
+ PH.v=o;pick();phRender();
+ if(o==='clock'){if(PH.clkTab==='clock')say(phSayTime())}else if(o==='days')say(phSayDate());else if(o==='calc')say('Calculator');
+ else if(o==='weather'){if(S.ph.lat!=null){phWxLoad();if(PH.wx&&PH.wx.cur)phSayWx()}else say(S.ph.pretend?`Today is ${PH_WX[S.ph.pretend][2]}!`:'Look outside! What is the weather today?')}
+ else if(o==='home')say('Home')}
+function phUnlock(){PH.v='pass';PH.code='';phRender();say('Type your passcode!')}
+let phDrag=null;
+$('#phScr').addEventListener('pointerdown',e=>{if(PH.v==='lock'&&!e.target.closest('button,[data-o]'))phDrag={y:e.clientY,t:performance.now()}});
+$('#phScr').addEventListener('pointermove',e=>{if(!phDrag)return;const dy=phDrag.y-e.clientY,L=$('#phLock');if(L&&dy>0)L.style.transform=`translateY(${-Math.min(dy,120)}px)`;if(dy>90){phDrag=null;PH.next='home';whoosh();phUnlock()}});
+['pointerup','pointercancel'].forEach(t=>$('#phScr').addEventListener(t,e=>{if(!phDrag)return;const dy=phDrag.y-e.clientY,quick=performance.now()-phDrag.t<300;phDrag=null;const L=$('#phLock');if(L)L.style.transform='';if(PH.v==='lock'&&(dy>40||(quick&&Math.abs(dy)<8))){PH.next='home';phUnlock()}}));
+$('#phScr').addEventListener('click',e=>{const t=e.target;
+ const o=t.closest('[data-o]');if(o){phOpen(o.dataset.o);return}
+ const k=t.closest('[data-k]');if(k){const v=k.dataset.k;k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),120);
+  if(v==='back'){PH.v='lock';PH.code='';phRender();return}if(v==='del'){PH.code=PH.code.slice(0,-1);phRender();return}
+  if(PH.code.length<4){PH.code+=v;say(v);phRender();if(PH.code.length===4)later(()=>{yay();PH.v=PH.next||'home';PH.next=null;PH.code='';phRender();const nv=PH.v;if(nv==='home')say('Unlocked!');else{PH.v='home';phOpen(nv)}},450)}return}
+ const c=t.closest('[data-c]');if(c){phCalc(c.dataset.c);return}
+ const tb=t.closest('[data-t]');if(tb){PH.clkTab=tb.dataset.t;pick();phRender();if(PH.clkTab==='clock')say(phSayTime());return}
+ const d=t.closest('[data-d]');if(d){const i=+d.dataset.d;$$('.phdays button').forEach(b=>b.classList.toggle('lit',b===d));say(PH_DAYS[i]);return}
+ const px=t.closest('[data-px]');if(px){S.ph.pretend=px.dataset.px;save();phRender();const w=PH_WX[S.ph.pretend];yay();say(`Today is ${w[2]}!`);return}
+ const wd=t.closest('[data-wd]');if(wd&&PH.wx&&PH.wx.days){const x=PH.wx.days[+wd.dataset.wd],dd=new Date(x.t+'T12:00');say(`${+wd.dataset.wd===0?'Today':PH_DAYS[dd.getDay()]}. ${PH_WX[x.k][1]}. ${Math.round(x.hi)} degrees.`);return}
+ const a=t.closest('[data-a]');if(!a)return;const A=a.dataset.a,now=new Date(),td=now.getDay();
+ const lite=i=>$$('.phdays button').forEach(b=>b.classList.toggle('lit',+b.dataset.d===i));
+ if(A==='saytime')say(phSayTime());
+ else if(A==='swgo'){const W=PH.sw;if(W.on){W.acc+=performance.now()-W.t0;W.on=false;say(`Stop! ${Math.floor(W.acc/1000)} seconds.`)}else{W.on=true;W.t0=performance.now();W.last=Math.floor(W.acc/1000);tone(880,.1,'triangle',.12);requestAnimationFrame(phSwLoop)}phRender()}
+ else if(A==='swreset'){PH.sw={on:false,t0:0,acc:0};phRender();say('clear')}
+ else if(A==='today'){lite(td);say(`Today is ${PH_DAYS[td]}!`)}
+ else if(A==='tomorrow'){lite((td+1)%7);say(`Tomorrow is ${PH_DAYS[(td+1)%7]}!`)}
+ else if(A==='yesterday'){lite((td+6)%7);say(`Yesterday was ${PH_DAYS[(td+6)%7]}!`)}
+ else if(A==='sing'){const order=[0,1,2,3,4,5,6];order.forEach((i,n)=>later(()=>{lite(i);say(PH_DAYS[i]);tone([523,587,659,698,784,880,988][n],.18,'triangle',.08)},n*900));later(()=>{lite(-1);say('Seven days in a week!')},7*900)}
+ else if(A==='saywx')phSayWx();
+ else if(A==='town')phTown();
+ else if(A==='unit'){S.ph.unit=S.ph.unit==='F'?'C':'F';save();PH.wx=null;phWxLoad(true);phRender()}
+ else if(A==='notown'){S.ph.lat=S.ph.lon=null;S.ph.place='';save();PH.wx=null;phRender()}});
+$('#phScr').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='phTown'){e.preventDefault();phTown()}});
 
 /* block drop: a gentle falling-blocks stacking game */
 const BW=10,BH=16;
